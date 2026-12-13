@@ -26,7 +26,8 @@ SOURCES = {
                                "config.json"],
     "minecraft-cinematic": ["assets/skins/*", "scripts/cinecam/acts_v1_backup.py"],
 }
-ALWAYS_OUT = ["*/__pycache__/*", "__pycache__/*", "*.pyc", "*.rms_*.npy", "*_asr_*.json", ".DS_Store", "Thumbs.db"]
+ALWAYS_OUT = ["*/__pycache__/*", "__pycache__/*", "*.pyc", "*.rms_*.npy", "*_asr_*.json", ".DS_Store", "Thumbs.db",
+              "scripts/jsx/fd_*", "*.pt", "*/_legenda.html"]   # despejos de timeline (caminhos e projeto de cliente) nunca vão para o repo público
 SECRET = re.compile(r"gsk_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|gh[opsu]_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|xox[bp]-[0-9A-Za-z-]{10,}"
                     r"|[A-Za-z0-9._%+-]+@(gmail|hotmail|outlook|yahoo|icloud)\.com")
 MAX_FILE = 20 * 2 ** 20
@@ -75,6 +76,13 @@ def mirror(name, pats, dry):
     if problems:
         raise SystemExit("RECUSADO: parece haver chave/token/e-mail:\n  " + "\n  ".join(problems))
     changed = 0
+    if dry:                                                        # mostra o que o envio faria, arquivo por arquivo
+        tem = {os.path.relpath(os.path.join(dp, f), dst).replace("\\", "/") for dp, _, fs in os.walk(dst) for f in fs}
+        for rel in sorted(tem | set(want)):
+            q = os.path.join(dst, rel)
+            m = "NOVO" if rel not in tem else "SAI" if rel not in want else "MUDA" if open(q, "rb").read().replace(b"\r\n", b"\n") != open(want[rel], "rb").read().replace(b"\r\n", b"\n") else ""
+            if m:
+                changed += 1; print("  %-5s %s/%s" % (m, name, rel))
     if not dry:
         os.makedirs(dst, exist_ok=True)
         for dp, dns, fs in os.walk(dst, topdown=False):            # remove o que saiu da skill (espelho)
