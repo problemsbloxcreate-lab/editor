@@ -25,7 +25,7 @@ ARC = 2.0                     # = Body.ARC no mod
 TOL = 0.6                     # px
 TOL_FACE = 1.2
 NON_SOLID = ("air", "water", "lava", "grass", "fern", "flower", "poppy", "dandelion", "tulip", "orchid", "allium", "bluet", "daisy",
-             "cornflower", "lily", "rose", "sugar_cane", "dead_bush", "seagrass", "kelp", "torch", "vine", "snow", "sapling",
+             "cornflower", "lily", "rose", "sugar_cane", "dead_bush", "sweet_berry_bush", "seagrass", "kelp", "torch", "vine", "snow", "sapling",
              "mushroom", "wheat", "carrots", "potatoes", "beetroots", "rail", "button", "pressure_plate", "carpet", "sign", "banner")
 
 

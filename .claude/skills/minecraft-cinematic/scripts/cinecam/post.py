@@ -14,8 +14,8 @@ PRESETS: Dict[str, dict] = {
     "insert": dict(curves="0/0 0.05/0.04 0.5/0.5 0.9/0.875 1/0.965", sat=1.04, contrast=1.02, bloom=0.07, bloom_radius=22, vignette=0.12),
     # shorts (30/10/2026): vertical curiosity Shorts — bright and colourful even in caves/Nether (pair with game gamma 1.0):
     # lifted toe, gentle highlight roll-off, +saturation, no vignette (it darkens the corners where the graphics sit)
-    "shorts": dict(curves="0/0.02 0.12/0.15 0.5/0.55 0.85/0.87 1/0.97", sat=1.2, contrast=0.98, bloom=0.05, bloom_radius=20,
-                   auto_exp=0.21),
+    "shorts": dict(curves="0/0 0.10/0.11 0.5/0.52 0.85/0.86 1/0.97", sat=1.06, contrast=1.0, bloom=0.05, bloom_radius=20,
+                   auto_exp=0.15),
     # clean: only proper encode.  Use for gameplay-style shots / when shaders already provide the look.
     "clean": dict(),
     # punchy YouTube Minecraft look (like the Bionic / Problems refs): saturated, contrasty, slight bloom
@@ -33,8 +33,9 @@ PRESETS: Dict[str, dict] = {
 def build_filter(p: dict, width: int, height: int, letterbox: Optional[float] = None, fps: Optional[float] = None) -> str:
     chain = []
     if p.get("ganho", 1.0) > 1.001:   # exposição (ganho linear: escurece nada e não lava a cor como o gamma)
-        k = 1.0 / p["ganho"]
-        chain.append(f"colorlevels=rimax={k:.4f}:gimax={k:.4f}:bimax={k:.4f}")
+        g = p["ganho"]  # colorchannelmixer (máx. 2.0 por passada): colorlevels derruba o ffmpeg 8.1 com master de rascunho
+        for k in ([g] if g <= 2.0 else [g ** 0.5] * 2):
+            chain.append(f"colorchannelmixer=rr={k:.4f}:gg={k:.4f}:bb={k:.4f}")
     if p.get("curves"):
         chain.append(f"curves=all='{p['curves']}'")
     if p.get("denoise"):
