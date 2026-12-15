@@ -30,3 +30,7 @@ falante `{"cor": "#FFFFFF", "sombra": "#2b1800"}`.
 Sempre montado no Premiere, editável: overlays com alfa nas faixas de cima e trechos compostos só de vídeo sobre o original. Ele já
 pediu para não renderizar o vídeo inteiro. Painel de direção, menus e telas proibidas nunca aparecem (POV ALTERNADO no SKILL.md);
 passe um print de cada tela em `conferir.py --proibido`.
+
+## Tela final
+A `endcard_veja_mais_videos.mp4` e o promo são do canal Problems: não entram em vídeo do Matteeoo. Sem arte própria, o vídeo termina na última fala com a
+música saindo em ~1,5 s.

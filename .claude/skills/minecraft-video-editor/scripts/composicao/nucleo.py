@@ -201,11 +201,12 @@ class Leitor:
 
 
 def saida(out, alfa=False, crf=13):
-    """abre o ffmpeg. alfa=False -> H.264 bt709 (trecho composto); alfa=True -> ProRes 4444 com transparência, sem áudio"""
+    """abre o ffmpeg. alfa=False -> H.264 bt709 (trecho composto); alfa=True -> ProRes 4444 com transparência, sem áudio
+    (mbs_per_slice 4: com o padrão 8 o Premiere pinta blocos pretos de 128x16 ao lado do desenho)"""
     base = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgra' if alfa else 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-an', '-vf']
     cor = ['-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv']
     sc = 'scale=out_color_matrix=bt709:out_range=tv:flags=bicubic+accurate_rnd+full_chroma_int,format='
-    if alfa: return subprocess.Popen(base + [sc + 'yuva444p10le', '-c:v', 'prores_ks', '-profile:v', '4444', '-alpha_bits', '8', '-qscale:v', '9', '-vendor', 'apl0', '-bsf:v', 'prores_metadata=color_primaries=bt709:color_trc=bt709:colorspace=bt709'] + cor + [out], stdin=subprocess.PIPE)
+    if alfa: return subprocess.Popen(base + [sc + 'yuva444p10le', '-c:v', 'prores_ks', '-profile:v', '4444', '-alpha_bits', '16', '-mbs_per_slice', '4', '-qscale:v', '9', '-vendor', 'apl0', '-bsf:v', 'prores_metadata=color_primaries=bt709:color_trc=bt709:colorspace=bt709'] + cor + [out], stdin=subprocess.PIPE)
     return subprocess.Popen(base + [sc + 'yuv420p', '-c:v', 'libx264', '-crf', str(crf), '-preset', 'veryfast', '-g', str(FPS)] + cor + [out], stdin=subprocess.PIPE)
 
 

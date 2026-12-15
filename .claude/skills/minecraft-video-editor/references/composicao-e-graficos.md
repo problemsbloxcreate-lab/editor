@@ -151,6 +151,22 @@ arquivo da intro aparecendo. 5. Voz cortada pelo tempo do Whisper. 6. Cama music
 adiantado e assunto baixo demais. 8. Aceitar descrição da referência sem olhar quadro a quadro. 9. RAM cheia com render único.
 10. Pedaços que não encaixavam por começarem fora do múltiplo.
 
+### Lições da reedição de 15/12/2026 (vídeo de 27 min, 2 POVs, tudo montado no Premiere)
+- **Bloco preto ao lado do gráfico só dentro do Premiere:** alfa do `prores_ks` com fatia de 8 blocos. Use `-mbs_per_slice 4` (já está em `nucleo.saida`).
+  O ffmpeg lê o arquivo sem defeito, então a conferência tem de ser num trecho exportado pelo Premiere.
+- **Brilho suave vira disco de borda dura:** a sequência compõe em cor linear. Desligue: `st=S.getSettings(); st.compositeLinearColor=false; S.setSettings(st)`.
+- **Gancho também passa pelo detector de chat.** O take do futuro escolhido depois da varredura tinha "Set own game mode to Spectator" no canto. Rode
+  a checagem de chat e de HUD sem corações na tabela FINAL de planos, com a câmera aplicada, e não só no corpo.
+- **HUD de criativo** (slot sem corações nem fome) entrega o bastidor mesmo sem menu: feche o quadro até 0,945 da altura.
+- **WAV em sequência de 60 qps:** `setInPoint` do item arredonda para 25 qps. Insira e depois grave `clip.inPoint` exato e `clip.end`. Vídeo: use (quadro+0,3)/60.
+- **Corte de conteúdo (baú, menu) também parte frase.** Para cada trecho removido, confira as palavras do ASR que cruzam a borda nas DUAS vozes; se cruzar,
+  a fala entra inteira por cima da imagem vizinha (J/L-cut) sem mudar a duração. Depois: Potência constante de 8 quadros nas junções novas e 4 nas herdadas.
+- **Reconstruir a sequência perde as transições de áudio** da versão anterior: compare `transitions.numItems` das duas.
+- **Teto de pico de SFX:** meça no arquivo do efeito, nunca no stem já corrigido (rodar duas vezes desfaz o teto).
+- **Limitador pesado:** o volume do clipe vem antes; quem manda no pico é a Amplitude máxima (0,89 ≈ −9,9 dB; 0,931 ≈ −6,2). Com 0,931 a mixagem saiu em −15,9 LUFS e −1,1 dBTP.
+- **Objeto 3D sem Blender:** `scripts/composicao/vox.py` desenha item e moldura em cubinhos direto da textura do jogo (Blender passou de 10 s por quadro com pouca memória).
+- **Tela final e promo são do canal dono da arte.** Não leve a de um canal para o vídeo de outro.
+
 ## 14. Exemplo
 ```python
 import sys; sys.path.insert(0, r'<skill>/scripts/composicao')
